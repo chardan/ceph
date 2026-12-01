@@ -691,7 +691,7 @@ class VolumeClient(CephfsClient["Module"]):
         ret             = 0, "", ""
         volname         = kwargs['vol_name']
         groupname       = kwargs['group_name']
-        subvol_filter   = kwargs['filter']
+        subvol_filter   = kwargs.get('filter')
 
         try:
             with open_volume(self, volname) as fs_handle:
